@@ -64,3 +64,7 @@ One-time setup (already done if the site is live):
    cloud) so GitHub can issue the HTTPS certificate.
 3. Back in Settings → Pages: custom domain `docs.bonkverse.io`, then tick
    **Enforce HTTPS** once the certificate is ready.
+
+## Bonk.io internals publication
+
+The public `docs/internals/` section contains reviewed educational explanations from private versioned Bonk Reference research. See `maintainers/internals-publication.md`. Never copy the archive, provenance datasets, or private research directories into the public build. Each article pins a client version, source variant, evidence locations and research commit. Existing PR build and Pages deployment apply unchanged.

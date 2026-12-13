@@ -135,6 +135,7 @@ const config: Config = {
       },
       items: [
         ...headerItems,
+        {to: '/internals', label: 'Internals', position: 'left'},
         {type: 'custom-bvAppearance', position: 'right'},
         {type: 'custom-bvAccount', position: 'right'},
       ],
