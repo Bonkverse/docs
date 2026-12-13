@@ -18,9 +18,9 @@ level history. Start with the [quickstart](api/quickstart.mdx).
 
 ## How Bonkverse is built
 
-Platform documentation (how the services fit together, design decisions,
-and what Bonkverse has learned about bonk.io) is coming here next. Until
-then, each service documents itself in its repository's `docs/` folder, for
+**[Bonk.io internals](internals/index.md)** explains the game client, its architecture, data formats and simulation from versioned research.
+
+Platform architecture and design decisions are coming here next. Each service also documents itself in its repository's `docs/` folder, for
 example [Bonkverse/bonkverse](https://github.com/Bonkverse/bonkverse/tree/main/docs).
 
 Bonkverse is not affiliated with bonk.io.
