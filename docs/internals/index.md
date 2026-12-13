@@ -11,7 +11,10 @@ Bonk.io is a browser-based physics game. This section explains the client as a g
 
 - [How to read this reference](methodology.md): source versions, evidence, terminology and limitations.
 
-Further chapters will cover architecture, networking, physics, mechanics, maps, skins, replays, rendering and player lifecycle.
+- [Client architecture](architecture.md): components and simulation lifecycle.
+- [Multiplayer synchronization](networking.md): input prediction and rollback.
+
+Further chapters will cover physics, mechanics, maps, skins, replays, rendering and player lifecycle.
 
 ## Research status
 
