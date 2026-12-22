@@ -12,3 +12,7 @@
 !/migration_002.sql
 !/workflow.py
 !/test_workflow.py
+!/private_candidate.py
+!/test_private_candidate.py
+!/test_engine.py
+!/ENGINE.md
