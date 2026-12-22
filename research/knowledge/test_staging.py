@@ -1,8 +1,15 @@
 import unittest
 from knowledge import connect
 from staging import stage, verify, digest
+from workflow import prepare_review, record_review
 
 SOURCE = b"fixture line one\nfixture line two\n"
+
+def approve(db, cid='c', revision=1, rid='bound', decision='approved'):
+    args={'a':SOURCE}
+    snapshot=prepare_review(db,'fixture',cid,revision,artifacts=args)
+    record_review(db,'fixture',cid,revision,rid,decision,'PRIVATE_REVIEWER','fixture-date',
+                  expected_sha256=digest(snapshot),artifacts=args)
 
 class StagingTests(unittest.TestCase):
     def setUp(self):
@@ -18,6 +25,7 @@ class StagingTests(unittest.TestCase):
         INSERT INTO review VALUES ('fixture','c',1,'r','approved','PRIVATE_REVIEWER','fixture-date');
         """)
         self.db.execute("UPDATE artifact SET sha256=?", (digest(SOURCE),))
+        approve(self.db)
         self.db.commit()
     def export(self):
         return stage(self.db,'fixture','r1',[('c',1)], artifacts={'a': SOURCE})
@@ -28,8 +36,10 @@ class StagingTests(unittest.TestCase):
         self.assertNotIn(b'PRIVATE_REVIEWER',first[0]+first[1])
         self.assertFalse(verify(first[0]+b' ',first[1]))
     def test_unapproved(self):
-        self.db.execute('DELETE FROM review')
-        with self.assertRaises(ValueError): self.export()
+        self.db.execute("INSERT INTO claim VALUES ('fixture','new',1,'s','unapproved','observed',NULL,'fixture only',NULL,NULL)")
+        self.db.execute("INSERT INTO claim_evidence VALUES ('fixture','new',1,'e')")
+        self.db.execute("INSERT INTO review VALUES ('fixture','new',1,'legacy','approved','reviewer','date')")
+        with self.assertRaises(ValueError): stage(self.db,'fixture','r1',[('new',1)],artifacts={'a':SOURCE})
     def test_restricted(self):
         self.db.execute("UPDATE evidence SET rights='restricted'")
         with self.assertRaises(ValueError): self.export()

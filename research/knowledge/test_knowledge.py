@@ -47,7 +47,7 @@ class FoundationTests(unittest.TestCase):
             restored = connect(path)
             try:
                 self.assertEqual(list(self.db.iterdump()),list(restored.iterdump()))
-                self.assertEqual(restored.execute('PRAGMA user_version').fetchone()[0],1)
+                self.assertEqual(restored.execute('PRAGMA user_version').fetchone()[0],2)
             finally:
                 restored.close()
 
@@ -62,3 +62,4 @@ class FoundationTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+

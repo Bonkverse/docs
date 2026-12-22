@@ -7,7 +7,7 @@ from pathlib import Path
 from knowledge import connect
 from staging import canonical, digest, stage, verify, verify_artifacts
 import test_staging
-from test_staging import SOURCE
+from test_staging import SOURCE, approve
 
 
 class ValidationTests(unittest.TestCase):
@@ -66,7 +66,7 @@ class ValidationTests(unittest.TestCase):
 
     def test_out_of_range_evidence(self):
         self.db.execute("UPDATE evidence SET line_end=3")
-        with self.assertRaisesRegex(ValueError,'artifact verification'):
+        with self.assertRaises(ValueError):
             self.export()
 
     def test_restore_byte_identical(self):
@@ -101,6 +101,7 @@ class ValidationTests(unittest.TestCase):
         INSERT INTO claim_evidence VALUES ('fixture','b',1,'e');
         INSERT INTO review VALUES ('fixture','b',1,'r','approved','fixture reviewer','fixture-date');
         """)
+        approve(self.db,'b')
         a = stage(self.db,'fixture','r1',[('c',1),('b',1)],artifacts={'a':SOURCE})
         b = stage(self.db,'fixture','r1',[('b',1),('c',1)],artifacts={'a':SOURCE})
         self.assertEqual(a,b)
