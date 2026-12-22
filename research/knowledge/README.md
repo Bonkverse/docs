@@ -10,4 +10,6 @@ Edition-scoped composite keys prevent accidental cross-edition references. Claim
 
 Keep real working databases, archive files and exports outside this public repository. The directory ignore file is defense in depth, not a security boundary. Do not force-add private records. Existing publication contract remains authoritative.
 
-Next increment: explicit reviewed import/export contracts, dependency and review validation, deterministic payloads and checksums, publication allowlists, immutable release outputs, and restore-to-export equality. The current prototype does not enforce publication eligibility, freeze evidence/reviews, verify actual artifact contents, or model derivation dependencies; no export is provided. The separately reviewed arrow candidate and final engine decision remain outstanding.
+The synthetic staging gate now provides deterministic payloads, strict schema checks, artifact-byte verification and restore-to-export tests. See [STAGING.md](STAGING.md) for the experimental API and trust boundaries.
+
+Next increment: reviewed import, structured premise/dependency checks, immutable review/evidence snapshots and release records. The separately reviewed arrow candidate and final engine decision remain outstanding. No public data publication or canonical adoption is authorized.
