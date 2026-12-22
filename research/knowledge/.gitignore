@@ -9,3 +9,6 @@
 !/STAGING.md
 
 !/test_validation.py
+!/migration_002.sql
+!/workflow.py
+!/test_workflow.py
