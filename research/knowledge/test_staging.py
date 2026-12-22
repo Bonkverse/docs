@@ -1,6 +1,8 @@
 import unittest
 from knowledge import connect
-from staging import stage, verify
+from staging import stage, verify, digest
+
+SOURCE = b"fixture line one\nfixture line two\n"
 
 class StagingTests(unittest.TestCase):
     def setUp(self):
@@ -15,8 +17,10 @@ class StagingTests(unittest.TestCase):
         INSERT INTO claim_evidence VALUES ('fixture','c',1,'e');
         INSERT INTO review VALUES ('fixture','c',1,'r','approved','PRIVATE_REVIEWER','fixture-date');
         """)
+        self.db.execute("UPDATE artifact SET sha256=?", (digest(SOURCE),))
+        self.db.commit()
     def export(self):
-        return stage(self.db,'fixture','r1',[('c',1)])
+        return stage(self.db,'fixture','r1',[('c',1)], artifacts={'a': SOURCE})
     def test_deterministic_and_private_fields(self):
         first=self.export()
         self.assertEqual(first,self.export())
@@ -36,16 +40,17 @@ class StagingTests(unittest.TestCase):
         self.db.execute("INSERT INTO claim VALUES ('fixture','c',2,'s','new','observed',NULL,'fixture only',NULL,1)")
         with self.assertRaises(ValueError): self.export()
     def test_wrong_edition(self):
-        with self.assertRaises(ValueError): stage(self.db,'wrong','r1',[('c',1)])
+        with self.assertRaises(ValueError): stage(self.db,'wrong','r1',[('c',1)], artifacts={'a': SOURCE})
     def test_duplicate(self):
-        with self.assertRaises(ValueError): stage(self.db,'fixture','r1',[('c',1),('c',1)])
+        with self.assertRaises(ValueError): stage(self.db,'fixture','r1',[('c',1),('c',1)], artifacts={'a': SOURCE})
     def test_real_edition_blocked(self):
         self.db.execute("UPDATE edition SET client_version='v49'")
         with self.assertRaises(ValueError): self.export()
     def test_unknown_and_derived(self):
         for kind in ('unknown','derived','validation'):
             self.db.execute("INSERT INTO claim VALUES ('fixture',?,1,'s','candidate',?,NULL,'fixture only','premise',NULL)",(kind,kind))
-            with self.assertRaises(ValueError): stage(self.db,'fixture','r1',[(kind,1)])
+            with self.assertRaises(ValueError): stage(self.db,'fixture','r1',[(kind,1)], artifacts={'a': SOURCE})
     def test_disputed(self):
         self.db.execute("INSERT INTO review VALUES ('fixture','c',1,'r2','rejected','other','fixture-date')")
         with self.assertRaises(ValueError): self.export()
+
