@@ -12,4 +12,4 @@ Keep real working databases, archive files and exports outside this public repos
 
 The synthetic staging gate now provides deterministic payloads, strict schema checks, artifact-byte verification, reviewed imports, premise closure, content-bound immutable review snapshots, immutable recorded staged releases and restore-to-export tests. See [STAGING.md](STAGING.md) for the experimental API and trust boundaries.
 
-Next increment: separately reviewed arrow candidate and database engine evaluation/approval. The workflow remains synthetic-only; review authenticity and actual rights decisions are manual, not inferred from checksums. No public data publication or canonical adoption is authorized.
+See [ENGINE.md](ENGINE.md) for the local engine evaluation and offline private-candidate checker. Next gate: maintainer review of the candidate, approval of the database recommendation and a real import/adoption plan. The workflow remains synthetic-only; review authenticity and actual rights decisions are manual, not inferred from checksums. No public data publication or canonical adoption is authorized.
