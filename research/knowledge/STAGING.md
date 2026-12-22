@@ -1,0 +1,5 @@
+# S0-02B synthetic staging gate
+
+Run python3 -m unittest -v in this directory. The staging function returns canonical JSON bytes and a SHA-256 manifest; it never writes or publishes files. Use a single caller-owned read transaction for consistent snapshots. Explicit selection is mandatory. Only synthetic editions and observed claims are supported. All linked evidence must have approved metadata; all reviews must approve, with disagreement blocking staging. Private reviewer identities are not selected. Superseded claims are rejected.
+
+This is an experimental envelope, not a released public schema. The verifier checks envelope and checksum, not nested semantic validity or authenticity. Explicit field projection cannot detect sensitive text inside approved fields; human rights review remains required. Actual artifact hashing, structured derivation premises, immutable review/evidence snapshots, strict nested schema validation, reviewed import, restore-to-export checks and real candidate approval remain outstanding. No production integration or publication is authorized.

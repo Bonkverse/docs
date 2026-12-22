@@ -4,3 +4,6 @@
 !/schema.sql
 !/knowledge.py
 !/test_knowledge.py
+!/staging.py
+!/test_staging.py
+!/STAGING.md
